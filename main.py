@@ -3,17 +3,17 @@ def run_quiz():
         {
             "question": "What is the capital of France?",
             "options": ["A)London", "B)Berlin", "C)Paris", "D)Madrid"],
-            "answer": "Paris"
+            "answer": "C)Paris"
         },
         {
             "question": "What is the largest planet in our solar system?",
             "options": ["A)Earth", "B)Jupiter", "C)Saturn", "D)Mars"],
-            "answer": "Jupiter"
+            "answer": "B)Jupiter"
         },
         {
             "question": "Who wrote 'To Kill a Mockingbird'?",
             "options": ["A)Harper Lee", "B)Mark Twain", "C)Ernest Hemingway", "D)F. Scott Fitzgerald"],
-            "answer": "Harper Lee"
+            "answer": "A)Harper Lee"
         },
         {
             "question": "What is the chemical symbol for water?",
@@ -23,9 +23,23 @@ def run_quiz():
         {
             "question": "Who painted the Mona Lisa?",
             "options": ["A)Vincent van Gogh", "B)Pablo Picasso", "C)Leonardo da Vinci", "D)Claude Monet"],
-            "answer": "C) Leonardo da Vinci"
+            "answer": "C)Leonardo da Vinci"
         },
     ]
+    score = 0
+
+    for index, q in enumerate(questions):
+        print(f"Q{index + 1}: {q['question']}")
+        for option in q["options"]:
+            print(option)
+
+        user_answer = input("Your answer (A/B/C/D): ")
+        # Check if the first character of the answer matches
+        if user_answer.strip().upper() == q["answer"][0]:
+            print("Correct!")
+            score += 1
+
+    print(f"Your final score is: {score}/{len(questions)}")
 
 
 run_quiz()
